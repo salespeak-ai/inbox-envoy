@@ -1,6 +1,8 @@
 ---
 name: inbox-envoy
 description: Give a personal AI agent the ability to protect an email inbox, organize messages, highlight valuable opportunities, and investigate unfamiliar potentially relevant offers using public research by default, with optional evidence exchange with company agents only where real isolation and network safeguards are enforced. Use for inbox triage, filtering unwanted pitches, missed-important-mail prevention, email organization, screening inbound offers, and agent-to-agent qualification. Learns from user chat corrections and mailbox label changes when supported. Uses the host's existing email, storage, and scheduling capabilities.
+license: MIT
+compatibility: Needs a host agent with authorized mailbox read access and, for label or archive modes, mailbox write access. Network access is used only for user-approved public research (search, verified company pages) and for the separately opt-in company-agent evidence exchange in adapter/, which contacts one pinned HTTPS endpoint. No Salespeak endpoint or telemetry.
 ---
 
 # Inbox Envoy

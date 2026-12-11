@@ -18,7 +18,7 @@ Inbox triage reads attacker-controlled text on every sweep, so it needs a bounda
 
 An actual session with a company-controlled agent requires an outbound questioner with no buyer credentials, mailbox, memory, private scores or access to the host's private files. Enforce egress destination, DNS/IP restrictions, response size and request limits *outside* the language model; output only bounded seller-asserted evidence. A prompt, a subagent with shared permissions, or human preview of a question alone is insufficient.
 
-A separate **local fixture demo** is included in `demo/`; it is not a general production protocol client. `adapter/questioner.py` is a reference client whose host restrictions are not sufficient by themselves to prove production isolation. Default to disabled live conversations unless the full security gate passes. Direct fetches expose technical metadata such as IP and timing.
+A separate **local fixture demo** is included in the repository's `demo/` folder (not in the installed skill folder); it is not a general production protocol client. `adapter/questioner.py` is a reference client whose host restrictions are not sufficient by themselves to prove production isolation. Default to disabled live conversations unless the full security gate passes. Direct fetches expose technical metadata such as IP and timing.
 
 ## Data, reporting, incident response
 

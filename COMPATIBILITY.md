@@ -9,9 +9,9 @@ Inbox Envoy is designed for personal agents capable of consuming an Agent Skills
 | Grok bot or template | Template adaptation | Host-dependent | Host-dependent | Disabled without enforced isolation | v0.1.0-beta.4 skill files loaded in a Grok Bot agent session passed the 9-email practice inbox (preview mode, both injections flagged), Nov 20, 2026. Template import, live mailbox, labels and schedules not tested; triage isolation is instruction-only. |
 | Other personal agents | Host-specific installation | Host-dependent | Host-dependent | Disabled without enforced isolation | Not verified by this release |
 
-Do not interpret this table as asserting a platform feature. A platform passes when a fresh agent completes tests in `tests/ACCEPTANCE.md`: discover permissions, preview sample, create schedule *with permission*, verify next run, reconcile correction, safely downgrade, and report outbound status accurately.
+Do not interpret this table as asserting a platform feature. A platform passes when a fresh agent completes the tests in `tests/ACCEPTANCE.md` in the GitHub repository: discover permissions, preview sample, create schedule *with permission*, verify next run, reconcile correction, safely downgrade, and report outbound status accurately.
 
-**Tested so far:** a clean install of v0.1.0-beta.3 into Claude Code 2.1.202, by `skill.zip` and by `npx skills add`, followed by a read-only run on the practice inbox in `examples/test-inbox/`, passed on Nov 17, 2026. This is not a live-mailbox test and not a full `tests/ACCEPTANCE.md` pass.
+**Tested so far:** a clean install of v0.1.0-beta.3 into Claude Code 2.1.202, by `skill.zip` and by `npx skills add`, followed by a read-only run on the practice inbox in the repository's `examples/test-inbox/`, passed on Nov 17, 2026. This is not a live-mailbox test and not a full `tests/ACCEPTANCE.md` pass.
 
 
 <!-- BEGIN D1-D2A 2026-11-06 -->
@@ -25,5 +25,5 @@ Inbox Envoy is designed to work with **all personal agents able to load skill in
 - **Draft-only evidence screening:** Requires separate screening opt-in and draft ability. The full first message is previewed for approval.
 - **Autonomous screening:** Requires separately verified host-enforced isolation, output controls, auditable send permissions, rate and thread caps, a working kill switch, and revocation. Otherwise draft-only.
 
-Use the host's skill import workflow or equivalent instruction installation. Run [`tests/ACCEPTANCE.md`](tests/ACCEPTANCE.md) for the host's actual capabilities. Tests of individual sending or protocol features should be stated as tested/unverified separately from general instruction portability.
+Use the host's skill import workflow or equivalent instruction installation. Run [`tests/ACCEPTANCE.md`](https://github.com/salespeak-ai/inbox-envoy/blob/main/tests/ACCEPTANCE.md) for the host's actual capabilities. Tests of individual sending or protocol features should be stated as tested/unverified separately from general instruction portability.
 <!-- END D1-D2A 2026-11-06 -->

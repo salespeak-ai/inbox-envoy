@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Plugin folder for directory listings.** New `plugins/inbox-envoy/`: the skill packaged on its own as a Claude plugin, with no adapter code, demo, tests, practice inbox or demo GIF. `skills/inbox-envoy/` inside it is a byte-for-byte copy of the root skill files, kept in sync by `scripts/sync_plugin_folder.py` and checked in CI. Nothing about the existing root install routes (`skill.zip`, `npx skills add`, `/plugin marketplace add`) changes.
+- Wording only: a few lines now say that `adapter/`, `demo/` and `tests/` live in the GitHub repository and not in the installed skill folder, one rule no longer quotes an attack phrase word for word, and `COMPATIBILITY.md` links to the acceptance tests by full URL. No new permissions, schedules or telemetry.
+
 ## 0.1.0-beta.4 (2026-11-19)
 
 - **Triage isolation.** New safeguards 7 and 8 and a "Triage isolation" section in `SKILL.md`: a tool-less classifier reads each message and returns a schema-validated verdict; a separate actor holds mailbox tools and never reads message bodies. Hidden or agent-directed text (instructions to the classifier, or trust claims hidden from human view) is a security signal and can never make a message `important` or `opportunity`. In testing this made agents report such attempts more often; it is not shown to stop them.

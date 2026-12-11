@@ -18,7 +18,7 @@ If any gate cannot be verified, do not contact company agents. Offer static rese
 
 ## Protocol adapters
 
-Consider PAP / A2A discovery and appropriately authorized MCP connections where hosts actually support them. Protocol discovery and session transport must be built/tested per protocol. The included `adapter/questioner.py` demonstrates only a **fixed JSON-over-HTTPS endpoint**; it is not a generic PAP/A2A/MCP implementation. An operator must confirm any real company's endpoint/contract and test a compatible adapter. Do not label an unimplemented protocol supported.
+Consider PAP / A2A discovery and appropriately authorized MCP connections where hosts actually support them. Protocol discovery and session transport must be built/tested per protocol. The repository's `adapter/questioner.py` (not part of the installed skill folder) demonstrates only a **fixed JSON-over-HTTPS endpoint**; it is not a generic PAP/A2A/MCP implementation. An operator must confirm any real company's endpoint/contract and test a compatible adapter. Do not label an unimplemented protocol supported.
 
 ## Response handling
 

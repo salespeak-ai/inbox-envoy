@@ -19,6 +19,8 @@ jobs:
               assert Path(name).is_file(),name
           print('Skill references present')
           PY
+      - name: Verify the plugin skill folder matches the root skill files
+        run: python scripts/sync_plugin_folder.py --check
       - name: Run questioner tests
         run: python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Run local fixture smoke test

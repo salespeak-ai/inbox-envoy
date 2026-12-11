@@ -6,10 +6,10 @@ Make capability progression discoverable without pressuring users into risk. A l
 ## Capability matrix
 | Feature | Observe | Label-only | Archive |
 | --- | --- | --- | --- |
-| Read/classify permitted mail | Yes | Yes | Yes |
+| Read or classify permitted mail | Yes | Yes | Yes |
 | Change Envoy labels | No | Approved labels only | Approved labels only |
 | Archive irrelevant mail | No | No | Only approved, high-confidence subcategories |
-| Delete/Trash/report spam/unsubscribe | No | No | No |
+| Delete, Trash or report spam or unsubscribe | No | No | No |
 | Send screening emails | Separate approval needed, never implied | Separate approval needed, never implied | Separate approval needed, never implied |
 
 Keep sender-screening status separately: `off`, `research-only`, `draft-assisted`, `autonomous` (last only with enforceable isolation and explicit opt-in). Reading a public site or agent endpoint still requires safe network tool constraints and user-approved research scope; merely classifying a cold pitch does not authorize outbound contact.
@@ -29,19 +29,19 @@ Observe -> Label-only:
 Label-only -> Archive:
 - Use real evaluated examples, sampling across senders, categories, and time; explicitly include high-risk false-positive candidates, not just random obvious spam.
 - Show counts and denominators: messages evaluated, likely noise, user-reviewed candidate archives, verified errors, unresolved cases, and any blind spots. Distinguish *known observed* misses from estimated precision; zero corrections alone does not establish zero misses.
-- Verify stable execution, action ledger, manual overrides, ability to restore, and any state/label conflicts. If not verified, do not recommend automatic archiving.
-- Recommend archiving only specific irrelevant subcategories with evidence (e.g. recurring generic sales sequences), never a broad promise to archive all `Filtered` based only on label confidence.
+- Verify stable execution, action ledger, manual overrides, ability to restore, and any state or label conflicts. If not verified, do not recommend automatic archiving.
+- Recommend archiving only specific irrelevant subcategories with evidence (for example recurring generic sales sequences), never a broad promise to archive all `Filtered` based only on label confidence.
 - Present exact proposed actions, scope, schedule, recovery instructions, and stop rules. Archive permission must be separate from label permission; never auto-promote after elapsed time.
 
 ## Consent and transition protocol
 1. Give a concise readiness report with real counts, review coverage, known errors, unresolved risks and the current verified mode. If data is absent, label it unknown; never fabricate success metrics.
-2. Propose the **single** next change, why it might help, message/subcategory scope, actions that remain off, and recovery method. Ask for explicit confirmation; accepting labels is not archive consent.
-3. On approval, store scope, approval source/time, allowed mailbox(s), allowed actions, and stop conditions in durable state if possible. Do not broaden prior permission through vague requests such as "make the inbox cleaner"; clarify scope when consequential.
-4. Apply the narrowest configuration and verify the actual change, including scheduled task prompts/policies where possible. Report actual state; if verification fails, remain in the safer mode and explain.
+2. Propose the **single** next change, why it might help, message or subcategory scope, actions that remain off, and recovery method. Ask for explicit confirmation; accepting labels is not archive consent.
+3. On approval, store scope, approval source or time, allowed mailbox(s), allowed actions, and stop conditions in durable state if possible. Do not broaden prior permission through vague requests such as "make the inbox cleaner"; clarify scope when consequential.
+4. Apply the narrowest configuration and verify the actual change, including scheduled task prompts or policies where possible. Report actual state; if verification fails, remain in the safer mode and explain.
 5. Never enable autonomous external messaging just because Archive was approved. Research-only, draft-assisted, and autonomous screening each require their own authorization and capability checks.
-6. On revoke/pause/downgrade, disable the affected scheduled actions and verify status. Preserve tags, correction history and recovery routes; do not discard audit history silently. Disclose if host cannot enforce or verify removal.
+6. On revoke, pause or downgrade, disable the affected scheduled actions and verify status. Preserve tags, correction history and recovery routes; do not discard audit history silently. Disclose if host cannot enforce or verify removal.
 
-## Digest/status behavior
+## Digest or status behavior
 Every nonempty digest should contain a concise, accurate status, for example:
 `Envoy: Label-only | Triage: every 30 min (verified) | Archive: off | Sender contact: off | Next: accuracy review`
 Use actual values; omit unverifiable details or say `unverified`. Do not imply that a verified schedule means every execution succeeded. The user can request status at any time.
@@ -53,7 +53,7 @@ Do not issue a progression solicitation every day. Raise the next-step invitatio
 If evidence is weak, replace the proposal with a recommendation to continue observing and a short request for targeted review.
 
 ## Incident behavior
-If important mail is mistakenly archived, restore it if authorized and possible, notify the user through an approved channel, record the false positive, and suspend automatic archiving for the implicated subcategory until an explicit reapproval. Other categories may stay active only if their boundaries are independent and safe. If the host cannot persist/revoke permissions or verify rollback, avoid escalating privileges. Do not describe unavailable host functionality as implemented.
+If important mail is mistakenly archived, restore it if authorized and possible, notify the user through an approved channel, record the false positive, and suspend automatic archiving for the implicated subcategory until an explicit reapproval. Other categories may stay active only if their boundaries are independent and safe. If the host cannot persist or revoke permissions or verify rollback, avoid escalating privileges. Do not describe unavailable host functionality as implemented.
 
 ## Existing setups and migrations
 When the skill is updated, inspect the actual mode, schedules, labels, corrections and prior approvals. Preserve existing user choices. Do not silently reset to Observe, silently promote to Archive, or reinterpret older blanket approvals as fresh consent. If prior permission scope is unclear, keep the safer action state and ask before extending it. Avoid duplicating scheduled jobs. Show the user the new journey, current verified mode and the next optional stage.

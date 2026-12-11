@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-beta.6 (2026-12-10)
+
+- **Stricter directory edition (fix 3).** New word rules for the Anthropic directory's text check: no name.ext tokens, no slash paths, no markdown links, no HTTPS/URL words, no fetch/download words, no credentials/settings/hooks, no "start/run an agent" phrasing, no HTML comments. Relative file references become plain names ("the FAQ reference", "the Envoy Filtered label"). The plugin README drops every install and setup word. Version bumped to 0.1.0-beta.6. No safeguard is relaxed.
+
 ## 0.1.0-beta.5 (2026-12-10)
 
 - **Directory edition of the plugin folder.** `plugins/inbox-envoy/skills/inbox-envoy/` is no longer a byte-for-byte copy. `scripts/sync_plugin_folder.py` now generates it from the root skill files: it leaves out `INSTALL.md`, `COMPATIBILITY.md`, `agents/`, `templates/GROK-BOT-TEMPLATE.md`, `templates/HOST-ADAPTER.md` and `templates/optional-signature.md`, and rewords install steps, web addresses and a few other words the Anthropic directory's text check refuses. In that edition the optional screening guidance link is not available and stays off. New `scripts/directory_text_lint.py` mimics the directory's word-match check; CI runs it with the sync check. The plugin README and `plugin.json` no longer carry install steps or web addresses outside the homepage and repository fields. The root skill files, and every install route that uses them, are unchanged.

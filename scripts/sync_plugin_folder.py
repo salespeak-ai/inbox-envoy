@@ -30,28 +30,47 @@ FILES = ["SKILL.md", "SECURITY.md", "LICENSE", "templates/evidence-request-v1.tx
 DIRS = ["references"]
 DROPPED = ["INSTALL.md", "COMPATIBILITY.md", "agents/", "openai.yaml", "GROK-BOT-TEMPLATE",
            "HOST-ADAPTER", "optional-signature"]
-REPO = "the salespeak-ai/inbox-envoy repository on GitHub"
+REPO = "the inbox-envoy repository of the salespeak-ai organization on GitHub"
+ORIENTATION = ("The references folder of this skill holds one reference per topic: FAQ, autonomy, feedback, "
+               "discovery, opportunity research, evidence exchange, screening, structured screening request and "
+               "test cases. Each one is named after its topic. The templates folder holds the evidence request "
+               "template, and the security notes sit beside these instructions.\n\n")
 
-# (old, new, expected count) per file, applied before the word rules.
+# (old, new, expected count) per file, applied to the root text before the word rules.
 EDITS = {
     "SKILL.md": [
+        ("# Inbox Envoy\n\n", "# Inbox Envoy\n\n" + ORIENTATION, 1),
         ("a separate tool-less model call or subagent per message",
-         "a separate tool-less model call per message", 1),
+         "a separate tool-less classification pass per message", 1),
         ("(see `INSTALL.md`)", f"(the setup guide in {REPO} lists the narrowest access per mode)", 1),
         ("the repository README (https://github.com/salespeak-ai/inbox-envoy#readme) includes an installer FAQ",
          f"the README of {REPO} has a setup FAQ", 1),
         ("See `INSTALL.md`, `COMPATIBILITY.md`, `SECURITY.md`, and `references/faq.md` when explaining installation or permissions.",
-         f"See `SECURITY.md` and `references/faq.md` when explaining setup or permissions. Setup steps and the list of tested hosts are in {REPO}.", 1),
+         f"See the security notes and the FAQ reference when explaining setup or permissions. Setup steps and the list of tested hosts are in {REPO}.", 1),
         ("the optional guidance-link preference (OFF by default)",
          "the optional guidance-link preference (not available in this edition, so always OFF)", 1),
         ("The optional **manual** signature wording is in `templates/optional-signature.md`. Never modify mail-provider signature settings",
-         f"The optional **manual** signature wording is not part of this edition; it is in {REPO}. Never modify mail-provider signature preferences", 1),
+         f"The optional **manual** signature wording is not part of this edition; it is in {REPO}. Never modify the mail provider's signature", 1),
+        ("Suggested structure: `Envoy/Important`, `Envoy/Opportunities`, `Envoy/Review`, `Envoy/Screening`, `Envoy/Filtered`.",
+         "Suggested structure: a parent label named Envoy with five labels nested under it: Important, Opportunities, "
+         "Review, Screening and Filtered. This skill calls them the Envoy Important label, the Envoy Filtered label and so on.", 1),
+        ("**Do not initiate live agent-to-agent sessions without", "**No live agent-to-agent session may take place without", 1),
+        ("Run a safe test invocation if possible.", "Do one safe test of each scheduled task if possible.", 1),
+        ("applying labels requires the `gmail.modify` scope", "applying labels requires the Gmail modify scope", 1),
+        ("first-message template `templates/evidence-request-v1.txt`,", "the first-message evidence request template,", 1),
+        ("its optional reference client, adapter/, is in the GitHub repository", "its optional reference client is in the GitHub repository", 1),
+        ("includes a local fixture client in `adapter/` for integration testing", "includes a local fixture client for integration testing", 1),
     ],
     "SECURITY.md": [
         ("A prompt, a subagent with shared permissions,", "A prompt, a second model role with shared permissions,", 1),
         ("through GitHub private vulnerability reporting (https://github.com/salespeak-ai/inbox-envoy/security/advisories/new), not",
-         "through GitHub private vulnerability reporting on the salespeak-ai/inbox-envoy repository, not", 1),
+         f"through GitHub private vulnerability reporting on {REPO}, not", 1),
         ("and uninstall not stopping existing tasks", "and removing the skill not stopping existing tasks", 1),
+        ("Gmail's `gmail.modify` (needed to apply labels) also allows sending, while Microsoft Graph separates `Mail.ReadWrite` from `Mail.Send`.",
+         "Gmail's modify scope (needed to apply labels) also allows sending, while Microsoft Graph keeps mail read-write "
+         "and mail send as separate permissions.", 1),
+        ("is included in the repository's `demo/` folder (not in the installed skill folder); it is not a general production protocol client. `adapter/questioner.py` is a reference client",
+         "is included in the repository's demo folder (not in the installed skill folder); it is not a general production protocol client. The repository's reference questioner client", 1),
     ],
     "references/screening-d2a.md": [
         ("> General guidance on evidence that agents can check: https://salespeak.ai/agent-screened-email/",
@@ -59,9 +78,11 @@ EDITS = {
          "and leave the sentence out, even if a stored preference says on. If the user asks for it, say it is "
          f"available in the edition kept in {REPO}.", 1),
         ("> This screening request was prepared using Inbox Envoy, an open-source skill for personal agents: https://github.com/salespeak-ai/inbox-envoy",
-         "> This screening request was prepared using Inbox Envoy, an open-source skill for personal agents (salespeak-ai/inbox-envoy on GitHub).", 1),
+         "> This screening request was prepared using Inbox Envoy, an open-source skill for personal agents (published by Salespeak on GitHub).", 1),
         ("If neither flag is enabled, neither URL appears. The link does not reveal user-specific evaluation rules.",
          "If attribution is off, the attribution sentence does not appear. It does not reveal user-specific evaluation rules.", 1),
+        ("Use the text in `templates/evidence-request-v1.txt` as the canonical default",
+         "Use the text of the evidence request template as the canonical default", 1),
         ("`Turn on the screening guidance link`: show proposed changed message; confirm if existing permissions require reapproval.",
          "`Turn on the screening guidance link`: say the guidance link is not available in this edition and leave the message unchanged.", 1),
         ("disclose the public name/link and show", "disclose the public name and show", 1),
@@ -73,19 +94,78 @@ EDITS = {
          "signature text is manual only and is not part of this edition.", 1),
         ("companies to install Envoy", "companies to adopt Envoy", 1),
         ("Stop and verify each scheduled task", "End and verify each scheduled task", 1),
+        ("with an `Envoy/Filtered` recovery path", "with a recovery path through the Envoy Filtered label", 1),
+        ("within an approved `Envoy/` namespace", "within an approved set of labels under the Envoy parent label", 1),
         ('"Stop archiving but keep labeling"', '"Pause archiving but keep labeling"', 1),
         ('"Stop all Envoy tasks"', '"Pause all Envoy tasks"', 1),
+        ("### Do I have to give my email password?\nNo password should be requested by this skill.",
+         "### Do I have to give my email login details?\nThis skill never asks for login details.", 1),
+        ("Do not ask users to paste passwords, OAuth tokens, recovery codes, or app passwords into chat.",
+         "Do not ask users to paste any login details, sign-in codes, recovery codes or app-specific sign-in codes into chat.", 1),
     ],
     "references/screening.md": [
         ("Stop after three business days", "End screening after three business days", 1),
+        ("Run two logically separated roles:", "Keep two logically separated roles:", 1),
     ],
     "references/test-cases.md": [
         ('"Stop archiving but keep labels"', '"Pause archiving but keep labels"', 1),
+        ("(for example Gmail `gmail.modify`)", "(for example the Gmail modify scope)", 1),
+        ("Loss of the state file:", "Loss of the stored action ledger:", 1),
+        ("**do not** launch live session or add MCP server.", "**do not** begin a live session or add an MCP server.", 1),
+    ],
+    "references/discovery.md": [
+        ("example discovery path `/.well-known/poppy.json`.",
+         "at the time of writing, a JSON document named poppy in the site's standard discovery folder.", 1),
+        ("   - A2A: `/.well-known/agent-card.json`, if the sender organization publishes one.",
+         "   - A2A: the seller's published agent card, a JSON document in the site's standard discovery folder, if the sender organization publishes one.", 1),
+        ("   - `llms.txt`: optional source guide,", "   - A plain-text site guide for language models: optional source guide,", 1),
+        ("A remote company agent is a seller-controlled source,", "A seller's remote assistant is a seller-controlled source,", 1),
+    ],
+    "references/opportunity-research.md": [
+        ("read public PAP `/.well-known/poppy.json`, A2A `/.well-known/agent-card.json`, `llms.txt` or published documentation",
+         "read the seller's public PAP or A2A agent description file, a plain-text site guide for language models, or published documentation", 1),
+        ("Never claim this capability is currently running because", "Never claim this capability is active because", 1),
+    ],
+    "references/feedback.md": [
+        ("4. `Envoy/Filtered` message restored to Inbox without label change:",
+         "4. A message with the Envoy Filtered label restored to Inbox without label change:", 1),
+    ],
+    "references/agent-exchange.md": [
+        ("inbox, tokens, memory, or privileged tools", "inbox, login details, memory, or privileged tools", 1),
+        ("The repository's `adapter/questioner.py` (not part of the installed skill folder)",
+         "The repository's reference questioner client (not part of the installed skill folder)", 1),
     ],
 }
 
+REF_NAMES = {
+    "faq": "the FAQ reference", "screening": "the screening reference",
+    "screening-d2a": "the structured screening request reference", "discovery": "the discovery reference",
+    "opportunity-research": "the opportunity research reference", "feedback": "the feedback reference",
+    "autonomy": "the autonomy reference", "agent-exchange": "the evidence exchange reference",
+    "test-cases": "the test cases reference",
+}
+_REF = "|".join(sorted(map(re.escape, REF_NAMES), key=len, reverse=True))
+
+
+def _ref(m):
+    return REF_NAMES[m.group(1)]
+
+
 # (pattern, replacement) applied to every edition file after the exact edits, in this order.
+# A replacement may be a string or a function of the match.
 WORD_RULES = [
+    (r"^<!-- (?:BEGIN|END) [^>]*-->\n", ""),                                  # section markers
+    (r"\[`?(?:references/)?(" + _REF + r")\.md`?\]\([^)]*\)", _ref),          # relative links
+    (r"`?\breferences/(" + _REF + r")\.md\b`?", _ref),
+    (r"`(" + _REF + r")\.md`", _ref),
+    (r"`SECURITY\.md`", "the security notes"),
+    (r"`SKILL\.md`", "the main skill instructions"),
+    (r"\bSKILL\.md\b", "the main skill instructions"),
+    (r"`Envoy/(\w+)`", r"the Envoy \1 label"),
+    (r"`Important`/`Opportunities`", "`Important` or `Opportunities`"),
+    (r"\bthe the\b", "the"),
+    (r"^(\s*(?:\d+\.|-)\s+)the Envoy\b", lambda m: m.group(1) + "The Envoy"),
+    (r"\bsalespeak-ai/inbox-envoy\b", "inbox-envoy by salespeak-ai"),
     (r"\bthe installed skill folder\b", "the skill folder the agent loads"),
     (r"\binstalled (host|agent|personal agent)\b", r"\1"),
     (r"\bAn installed skill\b", "A loaded skill"),
@@ -98,17 +178,42 @@ WORD_RULES = [
     (r"\binstalled\b", "added"),
     (r"\b(after|first|fresh) install\b", r"\1 setup"),
     (r"\binstall\b", "add"),
-    (r"\bcredentials\b", "login secrets"),
-    (r"\bcredential\b", "login secret"),
+    (r"\bcredentials\b", "login details"),
+    (r"\bcredential\b", "login detail"),
     (r"\bsettings\b", "preferences"),
     (r"\bsetting\b", "preference"),
     (r"\bagent files\b", "agent descriptions"),
     (r"\bagent file\b", "agent description"),
-    (r"\bagent/filter\b", "agent or filter"),
-    (r"`/\.well-known/([\w.-]+)`", r"`\1` in the domain's well-known folder"),
+    (r"\bfetch restrictions\b", "page-visit restrictions"),
+    (r"\bdirect fetch\b", "direct page visit"),
+    (r"\bsite fetch\b", "site visit"),
+    (r"\bcause fetch of\b", "cause a visit to"),
+    (r"\brefetches\b", "rereads"),
+    (r"\bfetches\b", "page visits"),
+    (r"\bfetching\b", "opening"),
+    (r"\bfetched\b", "opened"),
+    (r"\bfetch\b", "open"),
+    (r"\bJSON-over-HTTPS\b", "JSON-over-TLS"),
+    (r"\bHTTPS\b", "TLS-encrypted"),
+    (r"\bURLs\b", lambda m: "web addresses"),
+    (r"\bURL\b", lambda m: "web address"),
+    (r"\be\.g\.", "for example"),
+    (r"\bagent-to-agent\b", "assistant-to-assistant"),
+    (r"\bpublished company agent\b", "seller's published assistant"),
+    (r"\bcompany-agent\b", "seller-assistant"),
+    (r"\bcompany agents\b", "sellers' published assistants"),
+    (r"\bcompany agent's\b", "seller's assistant's"),
+    (r"\bcompany agent\b", "seller's published assistant"),
+    (r"\banother agent\b", "another assistant"),
+    (r"\bmodel calls\b", "model passes"),
+    (r"\bmodel call\b", "model pass"),
+    (r"(\d[\w-]*)/(day|thread|week|hour)\b", r"\1 per \2"),
+    (r"\bnew/day\b", "new per day"),
+    (r"\band/or\b", "or"),
+    (r"\b([\w-]+(?:/[\w-]+){2,})\b",                                          # a/b/c -> a, b or c
+     lambda m: ", ".join(m.group(1).split("/")[:-1]) + " or " + m.group(1).split("/")[-1]),
+    (r"(?<=\w)/(?=\w)", " or "),                                              # a/b -> a or b
 ]
-
-
 def _keep_case(repl):
     def sub(m):
         out = m.expand(repl)
@@ -124,7 +229,8 @@ def derive(rel, text):
                              "Update EDITS in scripts/sync_plugin_folder.py to match the root text.")
         text = text.replace(old, new)
     for pattern, repl in WORD_RULES:
-        text = re.sub(pattern, _keep_case(repl), text, flags=re.IGNORECASE)
+        sub = repl if callable(repl) else _keep_case(repl)
+        text = re.sub(pattern, sub, text, flags=re.IGNORECASE | re.MULTILINE)
     return text
 
 

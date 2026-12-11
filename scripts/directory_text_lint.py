@@ -1,62 +1,83 @@
 #!/usr/bin/env python3
-"""Word-match lint for the Claude directory edition of Inbox Envoy (plugins/inbox-envoy).
+"""Strict word-match lint for the Claude directory edition of Inbox Envoy (plugins/inbox-envoy).
 
-The Anthropic plugin directory refuses plugins whose text contains commands or web addresses:
-install or download steps, shell commands, package manager names, variables, names of settings
-or credentials files, agent instruction files, hook names, command-line options, character codes,
-address-like code, steps that start another AI agent, and links that are not plain [text](target).
-Its check matches words, so this lint does too, and it is stricter than the check on purpose.
+The Anthropic plugin directory refuses plugins whose text contains commands or web addresses. Its
+check matches words, flags harmless text, and twice refused text that an earlier, looser version of
+this lint allowed. So this lint is deliberately much stricter than the check is known to be:
 
-    python scripts/directory_text_lint.py [folder]     default: plugins/inbox-envoy
+- any name.ext token (faq.md, x.json, gmail.modify, e.g.) reads as a domain or file name
+- any markdown link, including relative links between files, and any slash path or a/b pair
+- the words http, https, url, www, and anything with :// or an @ between word characters
+- download words (download, fetch, curl, wget, clone, pull) and install words
+- in README.md also setup, set up, uninstall and steps to add, enable or load the plugin
+- settings, credentials, tokens, secrets, passwords, API keys, config files, hooks, hook names
+- agent files, subagents, and sentences that start, run, launch, spawn or invoke an agent or model
+- $ and ${, HTML entities and comments, CLI options, fenced code blocks, backticked commands
+
+    python3 scripts/directory_text_lint.py [folder]      default: plugins/inbox-envoy
+    python3 scripts/directory_text_lint.py --summary [folder]
 
 Prints file:line: category: match for each hit and exits 1, or prints OK and exits 0.
-Skipped: images and LICENSE files. Allowed: web addresses in the homepage, repository and url
-fields of plugin.json.
+Skipped: images and LICENSE files. Allowed: the homepage and repository link fields of plugin.json.
 """
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
-TLDS = (r"(?:com|net|org|io|ai|dev|app|co|sh|so|xyz|me|info|biz|us|uk|de|fr|il|gg|cloud|tech"
-        r"|site|page|invalid|example|local|email|mail)")
+I = re.IGNORECASE
+WEB = "web address or link"
 RULES = [
-    ("web address", r"\b(?:https?|ftp|wss?|file)://\S*|\bmailto:\S+|\bwww\.\S+|/?\.well-known\b", True),
-    ("email address", r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b", True),
-    ("bare domain", r"\b[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)*\." + TLDS + r"\b(?![-\w])", True),
-    ("install or download", r"\b\w*(?:install|download)\w*\b", True),
+    (WEB, r"://|\bwww\b|\bhttps?\b|\burls?\b|well-known|\bdomain name\b", I),
+    (WEB, r"(?<![\w.])[\w-]*[A-Za-z0-9_]\.[A-Za-z][A-Za-z0-9]{0,9}\b", 0),   # name.ext, e.g, gmail.modify
+    (WEB, r"\]\(|\]\[|<https?:|<mailto:", I),                                 # any markdown link
+    (WEB, r"\w/|/\w", 0),                                                     # slash path or a/b pair
+    (WEB, r"\w@\w", 0),                                                       # email address shape
+    ("download", r"\b(?:re)?(?:download|fetch|curl|wget|clone|pull)\w*\b|\bget the file\b|\bread the page at\b", I),
+    ("install", r"\b(?:un|re)?install\w*\b", I),
     ("package manager", r"\b(?:npm|npx|pnpm|yarn|pip|pip3|pipx|uv|uvx|bun|bunx|deno|brew|homebrew|cargo"
-                        r"|gem|apt|apt-get|yum|dnf|conda|poetry|composer|nuget|choco|winget|snap)\b", True),
-    ("shell command", r"\b(?:curl|wget|bash|zsh|sudo|chmod|chown|git (?:clone|pull|checkout|push)|docker"
-                      r"|kubectl|powershell|cmd\.exe|python3?|node|nodejs|ssh|scp|rm -rf|eval|exec)\b"
-                      r"|\bsource\s+[~./]\S*|^\s*\$ |`\s*\$ ", True),
-    ("variable", r"\$\{?[A-Za-z_][A-Za-z0-9_.]*\}?", False),
-    ("settings or credentials file", r"\.mcp\.json|\bmcp\.json|settings(?:\.local)?\.json|\.env\b|\.npmrc"
-                                     r"|\.netrc|\.pypirc|\bcredentials?\b|\bsettings?\b|\bid_rsa\b|\.pem\b"
-                                     r"|\.key\b|\btoken\.json|\bclient_secret\w*|\.claude/|\bkeychain\b", True),
-    ("agent file", r"\b(?:CLAUDE|AGENTS|GEMINI|COPILOT)\.md\b|\.cursorrules\b|\bagents?/[\w.-]*|\bagent files?\b", True),
-    ("hook name", r"\b(?:SessionStart|SessionEnd|PreToolUse|PostToolUse|UserPromptSubmit|Notification"
-                  r"|SubagentStop|PreCompact|PostCompact|Stop)\b", False),
-    ("hook name", r"\bhooks?\b", True),
-    ("CLI option", r"(?<![\w-])--[a-zA-Z][\w-]*", False),
-    ("character code", r"&#x?[0-9a-fA-F]+;|&[a-zA-Z]{2,8};", False),
-    ("address-like code", r"\b(?:window|document|location|globalThis|self|parent|top|navigator|process)\.[A-Za-z_]\w*", False),
-    ("starts another AI agent", r"\b(?:sub-?agents?|spawn\w*|claude\s+-p|codex exec"
-                                r"|(?:start|launch|run)(?:s|es|ing)? (?:a|another|new|second) (?:ai )?agent)\b", True),
-    ("odd link", r"\]\([^)]*\s[^)]*\)|\]\(<[^>]*>\)|<[a-z]+://[^>]*>", False),
+                        r"|gem|apt|apt-get|yum|dnf|conda|poetry|composer|nuget|choco|winget|snap)\b", I),
+    ("shell command", r"\b(?:bash|zsh|sh|sudo|chmod|chown|git|docker|kubectl|powershell|python3?|node|nodejs"
+                      r"|ssh|scp|eval|exec|source|cd|ls|cat|echo|grep|rm|mkdir|export)\b(?=\s+[-~./$`])"
+                      r"|^\s*\$ ", 0),
+    ("variable", r"\$", 0),
+    ("settings or credentials", r"\bsettings?\b|\bpreferences? files?\b|\bconfig(?:uration)? files?\b"
+                                r"|\bcredentials?\b|\btokens?\b|\bsecrets?\b|\bapi[ -]?keys?\b|\bpasswords?\b"
+                                r"|\bkeychain\b|\bskill state\b|\bstate files?\b|\bdotfiles?\b", I),
+    ("hook", r"\b\w*hooks?\b", I),
+    ("hook", r"\b(?:SessionStart|SessionEnd|PreToolUse|PostToolUse|UserPromptSubmit|Notification"
+             r"|SubagentStop|PreCompact|PostCompact|Stop)\b", 0),
+    ("agent file or starts an agent", r"\bagent files?\b|\bsub-?agents?\b|\bspawn\w*|\binvo(?:ke|kes|king|cation)\w*"
+                                      r"|\bmodel calls?\b|\banother agent\b|\bagent-to-agent\b|\bcompany[- ]agents?\b"
+                                      r"|\b(?:start|starts|starting|launch\w*|run|runs|running|initiat\w*|open|opens|boot\w*)"
+                                      r"\s+(?:\w+\s+){0,3}(?:agents?|assistants?|models?|classifiers?|questioners?|roles?|sessions?)\b", I),
+    ("CLI option", r"(?<![\w-])--[a-zA-Z]", 0),
+    ("character code or HTML comment", r"&#?\w+;|<!--|-->", 0),
+    ("code block", r"^\s*(?:```|~~~)", 0),
+    ("backticked command", r"`[^`\n]*?(?:\s-{1,2}\w|\$|\bsudo\b|\bnpx?\b|\bpython3?\b|\bgit\b|\bcurl\b)[^`\n]*?`", 0),
 ]
-COMPILED = [(name, re.compile(rx, re.IGNORECASE if nocase else 0)) for name, rx, nocase in RULES]
-LINK_FIELD = re.compile(r'^\s*"(?:homepage|repository|url)"\s*:\s*"https://[^"\s]+"\s*,?\s*$')
+README_RULES = [
+    ("install (README)", r"\bset[- ]?up\b|\bsetups?\b|\bgetting started\b|\bhow to get\b|\bmarketplace\b"
+                         r"|\b(?:add|enable|load|activate)\s+(?:the|this)\s+(?:plugin|skill)\b|^\s*\d+\.\s", I),
+]
+COMPILED = [(n, re.compile(rx, f | re.MULTILINE)) for n, rx, f in RULES]
+README_COMPILED = [(n, re.compile(rx, f | re.MULTILINE)) for n, rx, f in README_RULES]
+LINK_FIELD = re.compile(r'^\s*"(?:homepage|repository)"\s*:\s*"https://[^"\s]+"\s*,?\s*$')
 SKIP_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico"}
 
 
 def lint_text(rel, text):
     hits = []
+    rules = COMPILED + (README_COMPILED if Path(rel).name.lower() == "readme.md" else [])
+    is_json = rel.endswith(".json")
     for i, line in enumerate(text.splitlines(), 1):
-        if Path(rel).name == "plugin.json" and LINK_FIELD.match(line):
-            continue  # link fields in plugin.json are allowed by the directory's rules
-        for name, rx in COMPILED:
+        if is_json and LINK_FIELD.match(line):
+            continue  # the directory allows web addresses in these plugin.json link fields
+        for name, rx in rules:
             for m in rx.finditer(line):
-                hits.append(f"{rel}:{i}: {name}: {m.group(0)[:60]}")
+                if is_json and name == WEB and m.group(0) in ('"./', ".claude-plugin"):
+                    continue
+                hits.append((rel, i, name, m.group(0)[:60]))
     return hits
 
 
@@ -66,14 +87,20 @@ def lint(folder):
     for f in sorted(folder.rglob("*")):
         if f.is_file() and f.suffix.lower() not in SKIP_SUFFIXES and f.name != "LICENSE":
             hits += lint_text(str(f.relative_to(folder)), f.read_text(encoding="utf-8"))
-    return hits
+    return [f"{r}:{i}: {n}: {m}" for r, i, n, m in hits]
 
 
 if __name__ == "__main__":
-    target = Path(sys.argv[1] if len(sys.argv) > 1 else "plugins/inbox-envoy")
+    args = [a for a in sys.argv[1:] if a != "--summary"]
+    target = Path(args[0] if args else "plugins/inbox-envoy")
     found = lint(target)
-    if found:
+    if "--summary" in sys.argv:
+        counts = Counter(h.split(": ")[1] for h in found)
+        for name, n in sorted(counts.items()):
+            print(f"{n:5d}  {name}")
+    elif found:
         print("\n".join(found))
+    if found:
         print(f"{len(found)} hit(s) in {target}")
         sys.exit(1)
     print(f"Directory text lint OK: no hits in {target}")

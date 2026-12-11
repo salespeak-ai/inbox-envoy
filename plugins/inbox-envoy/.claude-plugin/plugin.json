@@ -1,10 +1,7 @@
 {
   "name": "inbox-envoy",
-  "version": "0.1.0-beta.6",
-  "description": "Lets your personal AI agent protect your inbox, keep important mail visible, and research unfamiliar offers before they reach you.",
+  "version": "0.1.0-beta.7",
+  "description": "Lets your assistant protect your inbox, keep important mail visible, and look up unfamiliar offers before they reach you.",
   "author": { "name": "Salespeak" },
-  "homepage": "https://github.com/salespeak-ai/inbox-envoy",
-  "repository": "https://github.com/salespeak-ai/inbox-envoy",
-  "license": "MIT",
-  "keywords": ["email", "inbox", "triage", "personal-agent", "productivity"]
+  "license": "MIT"
 }

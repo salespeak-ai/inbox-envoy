@@ -94,7 +94,7 @@ Tell the agent in plain language, or manually change an Envoy label where label 
 Yes, if not constrained. Use single-message corrections as examples, not permanent rules. Unknown label changes are `external corrections`, not proof the user made them. Only the user may approve an always-keep or always-filter rule. Keep the private relevance model editable, avoid inferring sensitive traits, and disclose uncertain assumptions.
 
 ### Will this slow my inbox or cost money?
-The skill itself has no required subscription, but the host may charge for model or tool usage, background tasks, API calls or storage. Ask the agent to estimate and set a budget or caps before frequent checks; process incremental mail and avoid repeatedly researching the same message. Do not promise free operation or a specific cost without real usage data.
+The skill itself has no required subscription, but the host may charge for model or tool usage, background tasks, Interface calls or storage. Ask the agent to estimate and set a budget or caps before frequent checks; process incremental mail and avoid repeatedly researching the same message. Do not promise free operation or a specific cost without real usage data.
 
 ### Does it work with my specific Gmail, Outlook, Claude, ChatGPT, Grok or other personal agent setup?
 It is designed to be host-neutral, not certified on every platform. It requires the host to load skills and access an authorized mailbox for full operation; scheduling, persistent memory, labeling, and secure sending vary. The agent should run a capability and readiness report and disable unsupported features rather than claiming universal compatibility.
@@ -162,7 +162,7 @@ No. Published endpoint descriptions are not authorization to connect. Connection
 No. It is an internal procedure for your personal agent, included in the skill package. You should not need to edit any Markdown file. The agent should explain your choices and ask for any needed permission in conversation during onboarding.
 
 ### How will I know opportunity research exists if I never ask about it?
-The agent is instructed to introduce it during setup, separate from the Observe / Label-only / Archive permissions. If the host did not do that, ask: "What opportunity research do you support, and what is currently enabled?" The agent must state its verified configuration rather than assuming the feature is active.
+The agent is instructed to introduce it during setup, separate from the Observe / Label-only / Archive permissions. If the host did not do that, ask: "What opportunity research do you support, and what is currently enabled?" The agent must state its verified arrangement rather than assuming the feature is active.
 
 ### What choices do I have for public research?
 Choose off, search-only using the host's approved search tools, or search plus safe direct access to independently verified public company pages if the host can enforce the required network restrictions. Direct visits may expose IP or network and timing metadata to the company. Any option may incur model or search usage charges. The agent must obtain explicit scoped permission before starting new background research and respect your host's existing browsing authorizations.

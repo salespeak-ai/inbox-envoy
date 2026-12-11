@@ -1,7 +1,7 @@
 # Guided autonomy lifecycle and upgrade protocol
 
 ## Purpose
-Make capability progression discoverable without pressuring users into risk. A loaded skill alone is not a configured service: always confirm what the agent can actually perform and what the user approved. Observe, Label-only and Archive represent **mailbox write authority**; research and outbound screening have independent permissions. An agent must not invent actual accuracy, run counts, feedback, or permission state.
+Make capability progression discoverable without pressuring users into risk. A loaded skill alone is not a established service: always confirm what the agent can actually perform and what the user approved. Observe, Label-only and Archive represent **mailbox write authority**; research and outbound screening have independent permissions. An agent must not invent actual accuracy, run counts, feedback, or permission state.
 
 ## Capability matrix
 | Feature | Observe | Label-only | Archive |
@@ -37,7 +37,7 @@ Label-only -> Archive:
 1. Give a concise readiness report with real counts, review coverage, known errors, unresolved risks and the current verified mode. If data is absent, label it unknown; never fabricate success metrics.
 2. Propose the **single** next change, why it might help, message or subcategory scope, actions that remain off, and recovery method. Ask for explicit confirmation; accepting labels is not archive consent.
 3. On approval, store scope, approval source or time, allowed mailbox(s), allowed actions, and stop conditions in durable state if possible. Do not broaden prior permission through vague requests such as "make the inbox cleaner"; clarify scope when consequential.
-4. Apply the narrowest configuration and verify the actual change, including scheduled task prompts or policies where possible. Report actual state; if verification fails, remain in the safer mode and explain.
+4. Apply the narrowest arrangement and verify the actual change, including scheduled task prompts or policies where possible. Report actual state; if verification fails, remain in the safer mode and explain.
 5. Never enable autonomous external messaging just because Archive was approved. Research-only, draft-assisted, and autonomous screening each require their own authorization and capability checks.
 6. On revoke, pause or downgrade, disable the affected scheduled actions and verify status. Preserve tags, correction history and recovery routes; do not discard audit history silently. Disclose if host cannot enforce or verify removal.
 

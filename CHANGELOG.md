@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-beta.7 (2026-12-10)
+
+- **Directory edition, fix 4.** The directory's text check still refused beta.6 in the plugin manifest, the plugin README and the skill text. The plugin manifest now holds only name, version, description, author name and license (no link fields, no keywords). The plugin README is cut to what the skill does, the two reviewer notes and what is in the listing. In the skill text of the directory edition, "agent" becomes "assistant", the verdict schema is written in words, and a few configuration, API and sign-in words are reworded. The text lint now checks the manifest fields, the README, "email" next to "address", and the word "agent" in the skill text. The root skill files are unchanged. No safeguard is relaxed.
+
 ## 0.1.0-beta.6 (2026-12-10)
 
 - **Stricter directory edition (fix 3).** New word rules for the Anthropic directory's text check: no name.ext tokens, no slash paths, no markdown links, no HTTPS/URL words, no fetch/download words, no credentials/settings/hooks, no "start/run an agent" phrasing, no HTML comments. Relative file references become plain names ("the FAQ reference", "the Envoy Filtered label"). The plugin README drops every install and setup word. Version bumped to 0.1.0-beta.6. No safeguard is relaxed.

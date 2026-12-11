@@ -13,12 +13,17 @@ this lint allowed. So this lint is deliberately much stricter than the check is 
 - settings, credentials, tokens, secrets, passwords, API keys, config files, hooks, hook names
 - agent files, subagents, and sentences that start, run, launch, spawn or invoke an agent or model
 - $ and ${, HTML entities and comments, CLI options, fenced code blocks, backticked commands
+- email next to address, configuration and auth words, API, angle-bracket placeholders
+- plugin.json: only name, version, description, author name and license; no link fields, no
+  keywords, and no web, link, email, domain, download or agent words in its strings
+- SKILL.md: the word agent in any form (say assistant), because the directory flags "agents"
+- README.md: also plugin, Claude, package, folder, edition, sync, script, manifest and add words
 
     python3 scripts/directory_text_lint.py [folder]      default: plugins/inbox-envoy
     python3 scripts/directory_text_lint.py --summary [folder]
 
 Prints file:line: category: match for each hit and exits 1, or prints OK and exits 0.
-Skipped: images and LICENSE files. Allowed: the homepage and repository link fields of plugin.json.
+Skipped: images and LICENSE files. No link field is allowed in plugin.json.
 """
 import re
 import sys
@@ -40,10 +45,12 @@ RULES = [
     ("shell command", r"\b(?:bash|zsh|sh|sudo|chmod|chown|git|docker|kubectl|powershell|python3?|node|nodejs"
                       r"|ssh|scp|eval|exec|source|cd|ls|cat|echo|grep|rm|mkdir|export)\b(?=\s+[-~./$`])"
                       r"|^\s*\$ ", 0),
-    ("variable", r"\$", 0),
+    ("variable", r"\$|<[^<>\n]+>", 0),
+    ("email address", r"\be-?mails?\b(?:\W+\w+){0,4}?\W+addresse?s?\b|\baddress(?:es)?\b(?:\W+\w+){0,3}?\W+e-?mails?\b", I),
     ("settings or credentials", r"\bsettings?\b|\bpreferences? files?\b|\bconfig(?:uration)? files?\b"
                                 r"|\bcredentials?\b|\btokens?\b|\bsecrets?\b|\bapi[ -]?keys?\b|\bpasswords?\b"
-                                r"|\bkeychain\b|\bskill state\b|\bstate files?\b|\bdotfiles?\b", I),
+                                r"|\bkeychain\b|\bskill state\b|\bstate files?\b|\bdotfiles?\b"
+                                r"|\bconfigur\w*|\bauth\b|\bapis?\b", I),
     ("hook", r"\b\w*hooks?\b", I),
     ("hook", r"\b(?:SessionStart|SessionEnd|PreToolUse|PostToolUse|UserPromptSubmit|Notification"
              r"|SubagentStop|PreCompact|PostCompact|Stop)\b", 0),
@@ -56,28 +63,56 @@ RULES = [
     ("code block", r"^\s*(?:```|~~~)", 0),
     ("backticked command", r"`[^`\n]*?(?:\s-{1,2}\w|\$|\bsudo\b|\bnpx?\b|\bpython3?\b|\bgit\b|\bcurl\b)[^`\n]*?`", 0),
 ]
+SKILL_RULES = [
+    ("agent word in SKILL.md", r"\bagents?\b", I),
+]
 README_RULES = [
+    ("README host or packaging word", r"\bplugins?\b|\bclaude\b|\bpackag\w*|\bfolders?\b|\beditions?\b|\bsync\w*"
+                                      r"|\bscripts?\b|\bmanifest\b|\badd(?:s|ed|ing)?\b|\bload\w*|\benabl\w*"
+                                      r"|\bhost-specific\b|\bcontinuous integration\b|\bgenerated\b", I),
     ("install (README)", r"\bset[- ]?up\b|\bsetups?\b|\bgetting started\b|\bhow to get\b|\bmarketplace\b"
                          r"|\b(?:add|enable|load|activate)\s+(?:the|this)\s+(?:plugin|skill)\b|^\s*\d+\.\s", I),
 ]
 COMPILED = [(n, re.compile(rx, f | re.MULTILINE)) for n, rx, f in RULES]
+SKILL_COMPILED = [(n, re.compile(rx, f | re.MULTILINE)) for n, rx, f in SKILL_RULES]
 README_COMPILED = [(n, re.compile(rx, f | re.MULTILINE)) for n, rx, f in README_RULES]
-LINK_FIELD = re.compile(r'^\s*"(?:homepage|repository)"\s*:\s*"https://[^"\s]+"\s*,?\s*$')
 SKIP_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico"}
 
 
 def lint_text(rel, text):
     hits = []
-    rules = COMPILED + (README_COMPILED if Path(rel).name.lower() == "readme.md" else [])
-    is_json = rel.endswith(".json")
+    base = Path(rel).name
+    if base == "plugin.json":
+        return lint_manifest(rel, text)
+    rules = COMPILED + (README_COMPILED if base.lower() == "readme.md" else []) + (SKILL_COMPILED if base == "SKILL.md" else [])
     for i, line in enumerate(text.splitlines(), 1):
-        if is_json and LINK_FIELD.match(line):
-            continue  # the directory allows web addresses in these plugin.json link fields
         for name, rx in rules:
             for m in rx.finditer(line):
-                if is_json and name == WEB and m.group(0) in ('"./', ".claude-plugin"):
-                    continue
                 hits.append((rel, i, name, m.group(0)[:60]))
+    return hits
+
+
+MANIFEST_KEYS = {"name", "version", "description", "author", "license"}
+MANIFEST_WORDS = re.compile(r"\b(?:web|links?|e-?mails?|domains?|downloads?|urls?|https?|homepage|repository|agents?|installs?)\b|[./@:]\w", I)
+
+
+def lint_manifest(rel, text):
+    """plugin.json: name, version, description, author name and license only; plain words in them."""
+    import json
+    hits = []
+    data = json.loads(text)
+    for key in data:
+        if key not in MANIFEST_KEYS:
+            hits.append((rel, 1, "plugin.json field not allowed", key))
+    if set(data.get("author", {})) - {"name"}:
+        hits.append((rel, 1, "plugin.json field not allowed", "author." + ",".join(sorted(set(data["author"]) - {"name"}))))
+    for key, value in data.items():
+        strings = list(value.values()) if isinstance(value, dict) else [value]
+        for s in strings:
+            if key == "version":
+                continue
+            for m in MANIFEST_WORDS.finditer(str(s)):
+                hits.append((rel, 1, "plugin.json text", f"{key}: {m.group(0)}"))
     return hits
 
 

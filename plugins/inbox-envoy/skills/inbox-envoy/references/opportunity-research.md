@@ -24,7 +24,7 @@ If **any** control is unavailable or cannot be verified, display `Live seller-as
 
 ## Distinguish from email screening
 
-Outbound email is a separate opt-in with its own identity disclosure, permissions and risks (recipient email or address validation and follow-up). It is not the default evidence channel. Consult the screening reference; do not enable it as a substitute for missing secure assistant-to-assistant isolation. Draft-only email suggestions are informational until specifically approved and safely sent by an authorized host.
+Outbound email is a separate opt-in with its own identity disclosure, permissions and risks (recipient mail address validation and follow-up). It is not the default evidence channel. Consult the screening reference; do not enable it as a substitute for missing secure assistant-to-assistant isolation. Draft-only email suggestions are informational until specifically approved and safely sent by an authorized host.
 
 ## Status and metrics
 

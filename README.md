@@ -2,7 +2,7 @@
 
 [![HOL Guard](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dsalespeak-ai%252Finbox-envoy%26metric%3Drelease)](https://hol.org/registry/plugins/salespeak-ai%2Finbox-envoy?utm_source=hol_marketplace&utm_medium=plugins_badge&utm_campaign=plugins&utm_content=salespeak-ai%2Finbox-envoy&ref=plugin-author-a4da5ec3)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.1.0--beta.4-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.1.0--beta.5-blue)](CHANGELOG.md)
 [![Status](https://img.shields.io/badge/status-public%20beta-orange)](COMPATIBILITY.md)
 
 **Your AI agent handles the pitches. You see what matters.**

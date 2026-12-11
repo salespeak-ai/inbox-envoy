@@ -1,7 +1,7 @@
 # Guided autonomy lifecycle and upgrade protocol
 
 ## Purpose
-Make capability progression discoverable without pressuring users into risk. An installed skill alone is not a configured service: always confirm what the agent can actually perform and what the user approved. Observe, Label-only and Archive represent **mailbox write authority**; research and outbound screening have independent permissions. An agent must not invent actual accuracy, run counts, feedback, or permission state.
+Make capability progression discoverable without pressuring users into risk. A loaded skill alone is not a configured service: always confirm what the agent can actually perform and what the user approved. Observe, Label-only and Archive represent **mailbox write authority**; research and outbound screening have independent permissions. An agent must not invent actual accuracy, run counts, feedback, or permission state.
 
 ## Capability matrix
 | Feature | Observe | Label-only | Archive |
@@ -17,7 +17,7 @@ Keep sender-screening status separately: `off`, `research-only`, `draft-assisted
 ## First-run explanation (required)
 Before asking permission, explain in a short paragraph:
 "Envoy starts by observing and showing sample decisions without changing mail. When you're comfortable, you can allow labels that keep everything visible. Later, if the results look reliable, I'll offer to archive only clearly irrelevant mail; archived messages stay recoverable. I won't upgrade myself. Contacting senders or their agents is an entirely separate opt-in."
-State what the current agent can actually do (host permissions, scheduling, state, reversibility) and what it cannot. Display the exact active mode, not an aspirational setting. Never require the user to understand technical mode names or to request advancement on their own.
+State what the current agent can actually do (host permissions, scheduling, state, reversibility) and what it cannot. Display the exact active mode, not an aspirational preference. Never require the user to understand technical mode names or to request advancement on their own.
 
 ## Readiness review, not automatic promotion
 At an agreed weekly review or after sufficient observation, assess quality before proactively offering the next step. **Suggest** first evaluation after approximately 3-5 days of Observe, and another after 5-7 days of Label-only; these are reminders, **not** unlock thresholds or guarantees. When no trustworthy evaluated examples exist, say that accuracy is not yet established.
@@ -55,5 +55,5 @@ If evidence is weak, replace the proposal with a recommendation to continue obse
 ## Incident behavior
 If important mail is mistakenly archived, restore it if authorized and possible, notify the user through an approved channel, record the false positive, and suspend automatic archiving for the implicated subcategory until an explicit reapproval. Other categories may stay active only if their boundaries are independent and safe. If the host cannot persist/revoke permissions or verify rollback, avoid escalating privileges. Do not describe unavailable host functionality as implemented.
 
-## Existing installations and migrations
+## Existing setups and migrations
 When the skill is updated, inspect the actual mode, schedules, labels, corrections and prior approvals. Preserve existing user choices. Do not silently reset to Observe, silently promote to Archive, or reinterpret older blanket approvals as fresh consent. If prior permission scope is unclear, keep the safer action state and ask before extending it. Avoid duplicating scheduled jobs. Show the user the new journey, current verified mode and the next optional stage.

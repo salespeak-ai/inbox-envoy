@@ -17,13 +17,13 @@ The first line MUST be the AI disclosure. Use the text in `templates/evidence-re
 
 Guidance sentence (independently optional, defaults OFF):
 
-> General guidance on evidence that agents can check: https://salespeak.ai/agent-screened-email/
+Not available in this edition of the skill, which carries no web addresses. Treat `guidance_link` as OFF and leave the sentence out, even if a stored preference says on. If the user asks for it, say it is available in the edition kept in the salespeak-ai/inbox-envoy repository on GitHub.
 
 Attribution sentence (independently optional, defaults OFF):
 
-> This screening request was prepared using Inbox Envoy, an open-source skill for personal agents: https://github.com/salespeak-ai/inbox-envoy
+> This screening request was prepared using Inbox Envoy, an open-source skill for personal agents (salespeak-ai/inbox-envoy on GitHub).
 
-If neither flag is enabled, neither URL appears. The link does not reveal user-specific evaluation rules. Do not claim or imply Salespeak receives inbox information.
+If attribution is off, the attribution sentence does not appear. It does not reveal user-specific evaluation rules. Do not claim or imply Salespeak receives inbox information.
 
 ## Consent and preference controls
 
@@ -31,12 +31,12 @@ Use the host's current approved preference/state mechanism, not a Salespeak serv
 
 - `Show my Envoy status`: display actual sender-contact mode, guidance link state, attribution state, verified host constraints, 2-message/thread limit, 10-new-threads/day limit, and kill switch state. If the user has opted in to the link but sender contact is disabled, show `Guidance link: on (inactive)` rather than an ambiguous `on`.
 - `Turn off the screening guidance link`: remove guidance sentence from **future** screening requests without changing sender contact.
-- `Turn on the screening guidance link`: show proposed changed message; confirm if existing permissions require reapproval.
-- `Turn on Inbox Envoy attribution`: disclose the public name/link and show the complete first message; wait for express approval before enabling.
+- `Turn on the screening guidance link`: say the guidance link is not available in this edition and leave the message unchanged.
+- `Turn on Inbox Envoy attribution`: disclose the public name and show the complete first message; wait for express approval before enabling.
 - `Turn off Inbox Envoy attribution`: remove it immediately from future first messages.
 - `Turn off sender screening`: prohibit all sender-contact actions regardless of other preferences; do not treat draft configuration as authorization to send.
 
-At the existing separate sender-screening opt-in, preview the full first message and say the guidance link and attribution are both OFF by default. Offer independent link/attribution choices. Identify whether the host will only draft or is actually authorized to send. No default-on autonomous sending.
+At the existing separate sender-screening opt-in, preview the full first message and say attribution is OFF by default and the guidance link is not available in this edition. Offer the attribution choice. Identify whether the host will only draft or is actually authorized to send. No default-on autonomous sending.
 
 Suggested status examples:
 

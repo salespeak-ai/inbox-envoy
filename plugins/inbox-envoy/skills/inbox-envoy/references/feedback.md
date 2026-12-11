@@ -21,7 +21,7 @@ Perform updates atomically and coordinate concurrent triage, investigation and d
 For each eligible ledgered message within the supported comparison window (a rolling 30 days is an acceptable default), compare *the previous Envoy-applied status* to currently observed Envoy labels. Reconcile before triaging new mail.
 
 - Unchanged: no correction event.
-- Different active Envoy status: record `external_label_change`, the before/after status, message ID and detection time. Preserve the new status and lock **this message's classification** against routine re-labeling, archiving and star changes. Do not claim it was the user if another agent/filter could have changed it.
+- Different active Envoy status: record `external_label_change`, the before/after status, message ID and detection time. Preserve the new status and lock **this message's classification** against routine re-labeling, archiving and star changes. Do not claim it was the user if another agent or filter could have changed it.
 - All Envoy status labels removed: record `external_label_removal`, preserve no-label state, and do not reapply. Do not treat unrelated label changes as Envoy corrections.
 - User restores a filtered email to Inbox without changing Envoy label: treat as a **possible override**, preserve it in Inbox, suspend automatic re-archiving of that message, and offer confirmation in a digest when needed. Do not silently infer that `Filtered` should become `Important`.
 - Envoy itself changes labels: atomically update the ledger's applied status so the next comparison does **not** count its own work as an external correction.

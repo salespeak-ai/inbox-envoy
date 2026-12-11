@@ -33,7 +33,7 @@ Then ask your agent to start Inbox Envoy in preview mode.
 
 - `skills/inbox-envoy/SKILL.md`, `references/`, `templates/` and `agents/`: the skill's instructions. There is no executable code.
 - `skills/inbox-envoy/SECURITY.md`, `INSTALL.md`, `COMPATIBILITY.md`, `LICENSE`: documents the skill tells the agent to read.
-- `.claude-plugin/plugin.json` and `icon.png`: the plugin manifest and listing icon.
+- `.claude-plugin/plugin.json`: the plugin manifest, beside the listing icon.
 
 The optional reference client for company-agent conversations (`adapter/`), the demo, the tests and the practice inbox stay in the GitHub repository only. Live conversations with company agents stay unavailable unless a host passes the security gates in `skills/inbox-envoy/SECURITY.md`.
 

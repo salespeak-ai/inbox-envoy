@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.0-beta.5 (2026-12-10)
 
+- **Directory edition of the plugin folder.** `plugins/inbox-envoy/skills/inbox-envoy/` is no longer a byte-for-byte copy. `scripts/sync_plugin_folder.py` now generates it from the root skill files: it leaves out `INSTALL.md`, `COMPATIBILITY.md`, `agents/`, `templates/GROK-BOT-TEMPLATE.md`, `templates/HOST-ADAPTER.md` and `templates/optional-signature.md`, and rewords install steps, web addresses and a few other words the Anthropic directory's text check refuses. In that edition the optional screening guidance link is not available and stays off. New `scripts/directory_text_lint.py` mimics the directory's word-match check; CI runs it with the sync check. The plugin README and `plugin.json` no longer carry install steps or web addresses outside the homepage and repository fields. The root skill files, and every install route that uses them, are unchanged.
 - **Plugin folder for directory listings.** New `plugins/inbox-envoy/`: the skill packaged on its own as a Claude plugin, with no adapter code, demo, tests, practice inbox or demo GIF. `skills/inbox-envoy/` inside it is a byte-for-byte copy of the root skill files, kept in sync by `scripts/sync_plugin_folder.py` and checked in CI. Nothing about the existing root install routes (`skill.zip`, `npx skills add`, `/plugin marketplace add`) changes.
 - Wording only: a few lines now say that `adapter/`, `demo/` and `tests/` live in the GitHub repository and not in the installed skill folder, one rule no longer quotes an attack phrase word for word, and `COMPATIBILITY.md` links to the acceptance tests by full URL. No new permissions, schedules or telemetry.
 

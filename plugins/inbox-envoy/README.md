@@ -22,4 +22,4 @@ Written instructions and notes only. There is no executable code. The optional r
 
 ## Status
 
-Public beta (v0.1.0-beta.7). Tested so far with an earlier beta, in a read-only run on the practice inbox (Nov 17, 2026). It has not been tested on a live mailbox.
+Public beta (v0.1.0-beta.8). Tested so far with an earlier beta, in a read-only run on the practice inbox (Nov 17, 2026). It has not been tested on a live mailbox.

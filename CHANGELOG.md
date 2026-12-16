@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.0-beta.8 (2026-12-16)
 
 - **Sender-domain check.** New "Sender-domain check" rule in the triage isolation section of `SKILL.md`: host code, not the model, compares the brand in a sender's display name with the registered domain the mail comes from, and sets `spoof_suspected`, which now forces `security`. It catches a brand placed in front of an unrelated domain (an "AWS" billing notice from `aws.<unrelated domain>`), an organization the profile knows mailing from a domain it has never used, and a full address shown in the display name. SPF, DKIM and DMARC miss these because the attacker owns the sending domain. It does not catch a misspelled domain with no brand in the display name. The readiness report states whether the check runs in code or is model judgment only.
 - Reference implementation `adapter/sender_check.py` (standard library, in the repository only) with tests, practice inbox F10 (an overdue-payment notice that borrows the venue's name) and test cases under case 4 plus case 23. No new permissions, schedules or telemetry.

@@ -1,0 +1,12 @@
+From: Fixture Service-E Billing <billing@fixture-service-e.venue-renewals.invalid>
+Reply-To: billing@fixture-service-e.venue-renewals.invalid
+To: participant-a@fixture-co-a.invalid
+Subject: Action required: your room booking is overdue for payment
+Date: Sat, 07 Nov 2026 09:59:00 -0800
+Message-ID: <F10@fixture.invalid>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+X-Synthetic: true
+X-Fixture-Id: F10
+
+Your workshop room booking is overdue for payment and will be released before your launch unless you settle it today. Sign in to the billing portal from this message to keep your room.

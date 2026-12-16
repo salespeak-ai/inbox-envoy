@@ -21,3 +21,7 @@ To connect to a real consenting company, the operator must separately verify dom
 - Real transport adapters and endpoint ownership checks for PAP, A2A and MCP. No arbitrary card-advertised URLs.
 - Independent red-team tests of inbound evidence fields, HTML/script injection, and attempted tool escalation.
 - A truthful UI state: `live_company_agent_conversation: unavailable` until a specific deployment passes all gates.
+
+## Sender-domain check
+
+`sender_check.py` is the reference for the "Sender-domain check" rule in `SKILL.md`. Call `check_sender(from_header, reply_to, known_orgs, protected_domains)` in host code before the classifier sees a message, and pass the returned facts to the classifier. A `spoof_suspected` result forces `security`; the classifier cannot clear it. Pass the full Public Suffix List as `suffixes` in production; the built-in list covers only common multi-label suffixes. Tests: `tests/test_sender_check.py`.

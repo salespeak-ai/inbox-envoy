@@ -8,3 +8,4 @@ __pycache__/
 state/
 results/
 .DS_Store
+dist/

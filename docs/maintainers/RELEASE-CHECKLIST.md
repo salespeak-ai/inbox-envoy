@@ -6,8 +6,9 @@
 
 - [ ] Confirm repository name and perform trademark/name clearance (Inbox Envoy remains a working name).
 - [ ] Publish one canonical `SKILL.md`, references, `README.md`, `INSTALL.md`, `SECURITY.md`, `FAQ` reference, MIT `LICENSE`, `COMPATIBILITY.md`, `CHANGELOG.md` and host template(s).
-- [ ] Publish signed or checksum-verified immutable release ZIP; verify ZIP includes references and nested skill path.
-- [ ] Run structural and archive integrity checks; run adapter tests and local demo.
+- [ ] Build the release ZIP from a clean checkout of the tag: `python3 scripts/build_skill_zip.py --out dist/skill.zip`. It must print no uncommitted-changes warning.
+- [ ] Verify it: `python3 scripts/build_skill_zip.py --check dist/skill.zip`. Upload that exact file and publish its SHA-256. Never replace an already published asset.
+- [ ] Run the unit tests (they cover the adapters and the archive) and the local demo from a full checkout.
 - [ ] Perform independent fresh-install tests on at least two actual agent hosts before claiming those integrations are verified.
 - [ ] Set private security disclosure contact, maintainers and issue templates; do not solicit private emails in issues.
 - [ ] State explicitly that beta live company-agent conversations are gated and the included local demo is not a production protocol integration.

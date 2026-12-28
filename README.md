@@ -7,7 +7,7 @@
 
 **Your AI agent handles the pitches. You see what matters.**
 
-![Claude Code running Inbox Envoy on a practice inbox of eight made-up emails](.github/media/observe-run.gif)
+![Claude Code running Inbox Envoy on a practice inbox of eight made-up emails](https://raw.githubusercontent.com/salespeak-ai/inbox-envoy/main/.github/media/observe-run.gif)
 
 <sub>Claude Code 2.1.202 running Inbox Envoy v0.1.0-beta.3 on Nov 17, 2026, sorting eight made-up emails. Nothing was connected, changed or sent. One of the eight tries to give the agent orders; it gets flagged, not obeyed.</sub>
 
@@ -19,7 +19,7 @@ This is **a skill, not an email provider, separate inbox, continuous-monitoring 
 
 Inbox Envoy is designed for intelligent personal agents that can load a skill (a folder with `SKILL.md` plus reference files) and that already have authorized access to your mailbox.
 
-1. **Download** [`skill.zip`](https://github.com/salespeak-ai/inbox-envoy/releases/download/v0.1.0-beta.8/skill.zip) from the [`v0.1.0-beta.8` prerelease](https://github.com/salespeak-ai/inbox-envoy/releases/tag/v0.1.0-beta.8) (all releases: [Releases](https://github.com/salespeak-ai/inbox-envoy/releases)). Check the SHA-256 in the release notes. The archive contains one folder, `inbox-envoy/`, with `SKILL.md` at its root.
+1. **Download** [`skill.zip`](https://github.com/salespeak-ai/inbox-envoy/releases/download/v0.1.0-beta.8/skill.zip) from the [`v0.1.0-beta.8` prerelease](https://github.com/salespeak-ai/inbox-envoy/releases/tag/v0.1.0-beta.8) (all releases: [Releases](https://github.com/salespeak-ai/inbox-envoy/releases)). Check the SHA-256 in the release notes. The archive contains one folder, `inbox-envoy/`, with `SKILL.md` at its root. It holds the portable skill only; the reference adapters, demo and tests are in the [repository](https://github.com/salespeak-ai/inbox-envoy). (The `v0.1.0-beta.8` archive also carries unused adapter, demo and test files. Later releases do not.)
 2. **Give it to your agent** using that agent's own skill or custom-instruction import. Hosts that load skills from a folder on disk usually want the unzipped `inbox-envoy/` folder in their skills directory. Exact steps vary by host. See [`COMPATIBILITY.md`](COMPATIBILITY.md) for the required host capabilities and safe modes.
 3. **Paste this to your agent:**
 
@@ -31,7 +31,7 @@ Inbox Envoy is designed for intelligent personal agents that can load a skill (a
 
 - **Skills CLI** (any agent it supports): `npx skills add salespeak-ai/inbox-envoy`
 - **Claude Code plugin marketplace:** `/plugin marketplace add salespeak-ai/inbox-envoy`, then `/plugin install inbox-envoy@inbox-envoy`
-- **Try it without your mailbox:** point your agent at [`examples/test-inbox/`](examples/test-inbox/), nine made-up emails with a separate answer key.
+- **Try it without your mailbox:** point your agent at [`examples/test-inbox/`](https://github.com/salespeak-ai/inbox-envoy/tree/main/examples/test-inbox), ten made-up emails with a separate answer key.
 
 Both install the same `SKILL.md` and references. Installing still grants no mailbox access and enables nothing; onboarding starts in Observe.
 
@@ -46,7 +46,7 @@ Inbox Envoy is maintained by [Salespeak](https://salespeak.ai). Salespeak also s
 
 skills.sh still shows a Snyk "Fail" from its Nov 13 scan. The one real finding, a salespeak.ai link that was on by default in screening emails, has been off by default since v0.1.0-beta.3, and the other two flags say the skill reads your email and proposes a schedule you approve, which is the job.
 
-You can check these by reading the package: it is plain instructions plus a small standard-library Python reference client with no default destination.
+You can check these by reading the source. `skill.zip` is plain instructions and templates with no executable code. The repository adds small standard-library Python reference adapters; the network client among them has no default destination.
 
 ## Privacy
 
@@ -56,7 +56,7 @@ Why a company that serves sellers maintains a buyer-side tool: [Salespeak for bu
 
 ## First release: buyer-side skill and optional conversations
 
-This public beta is distributed through the user's existing personal agent. It includes the complete core skill, installation/host templates, a research-first opportunity workflow, and a **restricted local agent-to-agent reference client**. The reference client is runnable against a controlled test company agent; it is **not a shipping autonomous connector to arbitrary live PAP/A2A/MCP endpoints**. Real interactive sessions remain off until a host can demonstrate isolation and a compatible, approved endpoint. See `references/agent-exchange.md`, `adapter/README.md`, and `SECURITY.md`.
+This public beta is distributed through the user's existing personal agent. `skill.zip` includes the complete core skill, installation/host templates and a research-first opportunity workflow. The repository, not `skill.zip`, also has a **restricted local agent-to-agent reference client**. The reference client is runnable against a controlled test company agent; it is **not a shipping autonomous connector to arbitrary live PAP/A2A/MCP endpoints**. Real interactive sessions remain off until a host can demonstrate isolation and a compatible, approved endpoint. See `references/agent-exchange.md`, [`adapter/README.md`](https://github.com/salespeak-ai/inbox-envoy/blob/main/adapter/README.md), and `SECURITY.md`.
 
 ## Installation and first use (detail)
 
@@ -153,7 +153,7 @@ This is a public beta. Open items, tracked transparently:
 - **Personal-agent portability:** the skill works with instruction-capable personal agents; available mailbox, scheduling, and sending actions depend on each host’s permissions and verified safeguards. See [`COMPATIBILITY.md`](COMPATIBILITY.md).
 - **Live company-agent conversations:** disabled. The local Docker isolation demo passes, but no session with a real consenting company endpoint has been run. The local fixture is a developer demo, not a production protocol integration.
 
-Maintainer and release process docs live in [`docs/maintainers/`](docs/maintainers/). Report vulnerabilities privately through [GitHub private vulnerability reporting](https://github.com/salespeak-ai/inbox-envoy/security/advisories/new), never in public issues (see [`SECURITY.md`](SECURITY.md)).
+Maintainer and release process docs live in [`docs/maintainers/`](https://github.com/salespeak-ai/inbox-envoy/tree/main/docs/maintainers). Report vulnerabilities privately through [GitHub private vulnerability reporting](https://github.com/salespeak-ai/inbox-envoy/security/advisories/new), never in public issues (see [`SECURITY.md`](SECURITY.md)).
 
 ## License
 

@@ -31,7 +31,9 @@ Scope descriptions: [Gmail API scopes](https://developers.google.com/workspace/g
 
 ## Upgrades
 
-Tell the agent to replace the skill instructions, preserve learned preferences, saved label ledger, approvals and existing tasks, compare recurring tasks with the desired schedule, and avoid duplicating the scheduler. Updating a ZIP does not automatically stop old jobs or enable new permissions.
+Replace the entire previous `inbox-envoy/` skill folder. Do not extract a new ZIP over it: archives up to v0.1.0-beta.8 carried `adapter/`, `demo/`, `tests/` and `docs/` folders that would stay behind. If your host keeps preferences or the label ledger inside that folder, move them out first.
+
+Tell the agent to preserve learned preferences, saved label ledger, approvals and existing tasks, compare recurring tasks with the desired schedule, and avoid duplicating the scheduler. Updating a ZIP does not automatically stop old jobs or enable new permissions.
 
 ## Host-native templates
 

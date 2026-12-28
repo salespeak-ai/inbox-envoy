@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.0-beta.9 (2026-12-27)
 
 - **`skill.zip` holds the portable skill only.** Earlier archives, including v0.1.0-beta.8, also bundled `adapter/`, `demo/`, `tests/` and `docs/`, although the skill text said they were in the repository only. New `scripts/build_skill_zip.py` builds the archive from an allowlist of tracked files and checks it; CI runs both. The adapters, demo and tests stay in the repository. When upgrading, replace the whole skill folder so the old files go away (see `INSTALL.md`).
 - **Practice inbox count.** Two READMEs still said nine emails after F10 was added. They now say ten, and a test compares the documented count with the fixtures.

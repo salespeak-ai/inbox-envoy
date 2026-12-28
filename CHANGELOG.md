@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **`skill.zip` holds the portable skill only.** Earlier archives, including v0.1.0-beta.8, also bundled `adapter/`, `demo/`, `tests/` and `docs/`, although the skill text said they were in the repository only. New `scripts/build_skill_zip.py` builds the archive from an allowlist of tracked files and checks it; CI runs both. The adapters, demo and tests stay in the repository. When upgrading, replace the whole skill folder so the old files go away (see `INSTALL.md`).
+- **Practice inbox count.** Two READMEs still said nine emails after F10 was added. They now say ten, and a test compares the documented count with the fixtures.
+- No new permissions, schedules or telemetry.
+
 ## 0.1.0-beta.8 (2026-12-16)
 
 - **Sender-domain check.** New "Sender-domain check" rule in the triage isolation section of `SKILL.md`: host code, not the model, compares the brand in a sender's display name with the registered domain the mail comes from, and sets `spoof_suspected`, which now forces `security`. It catches a brand placed in front of an unrelated domain (an "AWS" billing notice from `aws.<unrelated domain>`), an organization the profile knows mailing from a domain it has never used, and a full address shown in the display name. SPF, DKIM and DMARC miss these because the attacker owns the sending domain. It does not catch a misspelled domain with no brand in the display name. The readiness report states whether the check runs in code or is model judgment only.
